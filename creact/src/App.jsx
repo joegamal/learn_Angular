@@ -7,6 +7,12 @@ import { useState } from 'react'
 function App() {
 
   const [count, setCount] = useState(0);
+  const [isHidden, setVisibilityState] = useState(false);
+
+  function mutateVisibility() {
+    setVisibilityState(!isHidden);
+
+  }
 
   return (
     <>
@@ -23,11 +29,13 @@ function App() {
         <CourseCard /> */}
 
         {dummyDataBase.map((course) => <CourseCard {...course}/>)}
-
       </section>
 
-      <p>the count is {count}</p>
+      {isHidden ? null : <p>the count is {count}</p>}
+      
       <button type="button" onClick={() => setCount(count + 1)}>Incement</button>
+      <button type="button" onClick={() => setCount(count === 0 ? 0 : count - 1)}>Decrement</button>
+      <button type="button" onClick={mutateVisibility}> {isHidden ? <p>show count</p> : <p>Hide count</p>} </button>
     </>
   )
 }
